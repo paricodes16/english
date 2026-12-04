@@ -1,34 +1,81 @@
-# Tense Trainer
+# 🔥 Brainstreak
 
-Practise English tenses with fill-in-the-blank, multiple choice and spot-the-error questions.
+Practise aptitude-test reasoning as a game. Answer correctly to build a streak; lose three lives and the run ends.
 
-- 145 questions covering 12 tenses, plus a mixed set
-- Instant feedback with an explanation for every question
-- Choose the question type, tense, level and session length
-- Results screen with a retry-your-mistakes option
-- A tense guide with forms, uses, signal words and examples
-- Progress per tense saved in the browser
+![Home screen](docs/home.png)
 
-## Files
+## Topics
+
+| Topic | What you practise |
+|---|---|
+| Alphabet tests | Letter positions, opposite letters, series, coding, alphabetical order |
+| Number tests | Series, missing number, odd one out, digit puzzles, multiples |
+| Position & sequence | "5th from the left", ranks, swaps, queues, seating arrangements |
+| Syllogisms | All / Some / No statements, including "either I or II", with Venn diagrams |
+
+There are 21 question types at three difficulty levels. Questions are generated fresh each time.
+
+## Game modes
+
+- **Streak run:** endless questions, 3 lives.
+- **Practice:** one topic, no lives.
+- **Daily challenge:** 10 questions, the same for everyone on a given calendar date. Only the first finished attempt counts.
+
+A correct answer scores 10 points, plus a streak bonus (up to 20) and a speed bonus (up to 10) when the timer is on. Answer 5 questions in a day to keep your day streak. Points earn XP and ranks from Rookie to Legend.
+
+| Question | Syllogism review |
+|---|---|
+| ![A question](docs/question.png) | ![Syllogism feedback](docs/syllogism.png) |
+
+## Run it
+
+No build step and no dependencies: open `index.html` in a browser. Or serve it locally:
+
+```bash
+npm start          # needs Python 3, then visit http://localhost:8000
+```
+
+## Test it
+
+```bash
+npm test                            # logic tests, needs only Node
+npm install
+npx playwright install chromium
+npm run test:browser                # plays the game in headless Chromium
+```
+
+## Deploy to GitHub Pages
+
+1. Push this folder to a GitHub repository, on the `main` branch.
+2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Open the **Actions** tab and run **Test and deploy** (or push again).
+
+Each push to `main` runs both test suites and publishes the site only if they pass.
+
+## Project structure
 
 ```
-index.html   the page
-style.css    styles
-script.js    the app: answer checking, progress, screens
-data.js      the tense guide and all the questions
+index.html            page shell
+favicon.svg           tab icon
+css/style.css         styles, light and dark
+js/syllogism.js       syllogism solver (checks every possible Venn diagram)
+js/questions.js       question generators
+js/game.js            game rules and scoring
+js/store.js           saved progress
+js/views.js           page templates
+js/app.js             routing, timer, keyboard controls
+tests/                logic and browser tests
+.github/workflows/    test and deploy pipeline
 ```
 
-## Add or change questions
+## Privacy
 
-Open `data.js` and add a line in the right section:
+Progress is saved only in your browser's local storage. There are no accounts, servers or tracking.
 
-```js
-fill(T, 1, 'She ___ (work) in a bank.', ['works'], 'Explanation shown after the answer.');
-choice(T, 1, 'I ___ him yesterday.', ['see', 'saw', 'have seen', 'was seeing'], 1, 'Explanation.');
-error(T, 1, ['I', 'goed', 'to school', 'yesterday.'], 1, 'I went to school yesterday.', 'Explanation.');
-```
+## Keyboard
 
-- `1` is the level (1 easy, 2 medium, 3 hard).
-- For `fill`, write every accepted answer without contractions, for example `'do not like'`. The app also accepts `don't like`, and answers with or without the subject.
-- For `choice`, the number after the options is the position of the correct one, starting at 0.
-- For `error`, split the sentence into chunks, give the number of the chunk with the mistake (starting at 0), then the corrected sentence.
+`1`–`5` or `A`–`E` to answer, `Enter` for the next question.
+
+## Licence
+
+[MIT](LICENSE)

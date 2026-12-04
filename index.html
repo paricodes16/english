@@ -2,122 +2,46 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tense Trainer</title>
-  <meta name="description" content="Practise English tenses with fill-in-the-blank, multiple choice and spot-the-error questions.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✏️</text></svg>">
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf8f5">
+  <meta name="description" content="Brainstreak: practise alphabet tests, number series, position puzzles and syllogisms as a game with streaks.">
+  <title>Brainstreak</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="app">
-    <header class="top">
-      <div class="brand">
-        <a class="back" href="../">&larr; All English lessons</a>
-        <h1>Tense Trainer</h1>
-        <p class="tag">Practise English tenses, one question at a time.</p>
-      </div>
-      <nav class="tabs" aria-label="Sections">
-        <button type="button" id="tabPractice" class="tab" aria-pressed="true">Practice</button>
-        <button type="button" id="tabGuide" class="tab" aria-pressed="false">Tense guide</button>
-      </nav>
-    </header>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <main>
-      <!-- Home / setup -->
-      <section id="viewHome">
-        <div class="card">
-          <h2>Set up your practice</h2>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="Brainstreak home">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2.5-5 .3 1.6 1.2 2.5 2 2.8C11.3 8.5 11 5 12 2z" fill="#f97316"/></svg>
+      <span>Brainstreak</span>
+    </a>
+    <nav class="nav-top" id="navTop" aria-label="Main">
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/learn" data-nav="learn">Learn</a>
+      <a href="#/stats" data-nav="stats">Stats</a>
+      <a href="#/settings" data-nav="settings">Settings</a>
+    </nav>
+  </header>
 
-          <div class="field">
-            <span class="label" id="lblType">Question type</span>
-            <div class="seg" id="segType" role="group" aria-labelledby="lblType"></div>
-          </div>
+  <main id="main" tabindex="-1"></main>
 
-          <div class="field">
-            <label class="label" for="tenseSelect">Tense</label>
-            <select id="tenseSelect"></select>
-          </div>
+  <nav class="nav-bottom" id="navBottom" aria-label="Main">
+    <a href="#/" data-nav="home"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+    <a href="#/learn" data-nav="learn"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Learn</span></a>
+    <a href="#/stats" data-nav="stats"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Stats</span></a>
+    <a href="#/settings" data-nav="settings"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Settings</span></a>
+  </nav>
 
-          <div class="field">
-            <span class="label" id="lblLevel">Level</span>
-            <div class="seg" id="segLevel" role="group" aria-labelledby="lblLevel"></div>
-          </div>
+  <dialog id="dlg" aria-labelledby="dlgTitle"><div id="dlgBody"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-          <div class="field">
-            <span class="label" id="lblCount">Number of questions</span>
-            <div class="seg" id="segCount" role="group" aria-labelledby="lblCount"></div>
-          </div>
-
-          <div class="start-row">
-            <button type="button" id="startBtn" class="btn primary big">Start</button>
-            <span id="matchInfo" class="muted" aria-live="polite"></span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2>Your progress</h2>
-          <div id="progressList" class="progress-list"></div>
-          <div class="row-actions">
-            <button type="button" id="weakBtn" class="btn">Practise my weakest tense</button>
-            <button type="button" id="resetBtn" class="btn quiet">Reset progress</button>
-          </div>
-          <p id="weakMsg" class="muted" aria-live="polite"></p>
-        </div>
-      </section>
-
-      <!-- Quiz -->
-      <section id="viewQuiz" hidden>
-        <div class="quiz-bar">
-          <span id="qCount" class="muted"></span>
-          <span id="qScore" class="muted"></span>
-          <button type="button" id="quitBtn" class="btn quiet small">End session</button>
-        </div>
-        <div class="meter" aria-hidden="true"><div id="meterFill" class="meter-fill"></div></div>
-
-        <div class="card q-card" id="qCard">
-          <p id="qType" class="q-type"></p>
-          <div id="qBody"></div>
-          <div id="feedback" class="feedback" aria-live="polite" hidden></div>
-          <div class="q-actions">
-            <button type="button" id="checkBtn" class="btn primary">Check</button>
-            <button type="button" id="nextBtn" class="btn primary" hidden>Next</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Results -->
-      <section id="viewResults" hidden>
-        <div class="card">
-          <h2>Session complete</h2>
-          <p id="resScore" class="big-score"></p>
-          <p id="resMsg" class="muted"></p>
-          <div id="resBreakdown" class="breakdown"></div>
-          <div class="row-actions">
-            <button type="button" id="againBtn" class="btn primary">Practise again</button>
-            <button type="button" id="retryBtn" class="btn">Retry my mistakes</button>
-            <button type="button" id="homeBtn" class="btn quiet">Back to start</button>
-          </div>
-        </div>
-        <div class="card" id="mistakesCard">
-          <h2>Review your mistakes</h2>
-          <div id="mistakes"></div>
-        </div>
-      </section>
-
-      <!-- Guide -->
-      <section id="viewGuide" hidden>
-        <div class="card">
-          <h2>Tense guide</h2>
-          <p class="muted">Open a tense to see how it is formed, when to use it and the words that often go with it.</p>
-          <div id="guideList"></div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="foot">Progress is saved in this browser only.</footer>
-  </div>
-
-  <script src="data.js"></script>
-  <script src="script.js"></script>
+  <script src="js/syllogism.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

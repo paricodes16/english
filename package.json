@@ -1,0 +1,15 @@
+{
+  "name": "brainstreak",
+  "version": "1.0.0",
+  "description": "Practise alphabet tests, number series, position puzzles and syllogisms as a game with streaks.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node tests/logic.test.js",
+    "test:browser": "node tests/browser-smoke.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}
